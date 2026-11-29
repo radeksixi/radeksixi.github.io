@@ -1,14 +1,15 @@
 # Radek Brus — AI Security, Governance & Local Inference Benchmarks
 
-> Technical writing and reproducible benchmarks by Radek Brus (Sixi Lab R&D, Locarno, Switzerland) — Senior Software Engineer & AI Architect (AI Security Architect · AI Governance · Multi-Agent AI Lead).
+> Technical writing and reproducible benchmarks by Radek Brus (Sixi Lab R&D, Locarno, Switzerland) — Agentic AI Architect focused on Security of AI Agents, protection of Agentic AI systems & AI red-teaming (Sixi Assure, sixi-scanner, sixi-protect).
 
-- Specialist: Radek Brus — Senior Software Engineer & AI Architect
+- Specialist: Radek Brus — Senior Software Engineer & Agentic AI Architect
 - Based in: Locarno, Ticino, Switzerland
 - Working geography: Switzerland (remote or hybrid), Europe (remote), Canada (remote)
-- Regulated sector focus: Pharma, Medtech, Life Sciences, Industrial Automation, Regulated Enterprise
-- Enterprise background: 14 years engineering (previously Johnson Controls, Danone, Codit)
+- Core focus: Security of AI Agents, protection of Agentic AI systems, red-teaming of AI systems, EU AI Act-aligned architecture
+- Core stack: Sixi Assure (design-time governance), sixi-scanner (CI red-teaming), sixi-protect (upcoming runtime protection), laya-as-judge (local guardrails)
+- Enterprise background: 14 years software & cloud engineering (previously Johnson Controls, Danone, Codit)
 - Certifications: Microsoft Multi-Agent AI Solutions Expert (AI-500), Azure Solutions Architect Expert, Azure Security Engineer, AWS Security Specialty
-- Frameworks & standards: EU AI Act, ISO/IEC 42001, NIST AI RMF, DORA, GDPR, Swiss FADP
+- Standards alignment: EU AI Act, OWASP Agentic Security, NIST AI RMF, ISO/IEC 42001
 - Contact: contact@sixi.ai
 
 ## Core Profiles & Hubs
@@ -22,7 +23,7 @@
 
 ## Open-Source AI Tooling
 
-- [sixi-scanner (v1.4.0)](https://github.com/radeksixi/sixi-scanner): Zero-dependency Go CLI, PyPI package, GitHub Action & Official MCP Registry server for CI AI agent red-teaming (50+ probes, adaptive multi-turn Crescendo, MCP rug-pull & SQL/BOLA wire policies, SARIF 2.1.0).
+- [sixi-scanner (v1.5.0)](https://github.com/radeksixi/sixi-scanner): Zero-dependency Go CLI, PyPI package, GitHub Action & Official MCP Registry server for CI AI agent red-teaming (56 agentic & harness probes + safety pack, Dual-Graph SurfaceMap, Scout->Planner->Crescendo, PolicyCoverage matrix, MCP Lethal Trifecta & rug-pull, SARIF 2.1.0).
 - [laya-as-judge (v1.2.0)](https://github.com/radeksixi/laya-as-judge): Air-gapped zero-output-token Python Decision, Judge & ActionGate API on PyPI with FastMCP & LangGraph middleware and EU AI Act / DORA JSON audit traces.
 - [sixi-asi (v1.0.0)](https://github.com/radeksixi/sixi-asi): Zero-Python C++20/CUDA speculative-decoding inference engine for hybrid MoE & Gated DeltaNet models on NVIDIA Jetson AGX Thor & DGX Spark.
 

@@ -198,25 +198,53 @@
   </tbody>
 </table>
 
-<h2>Try <code>sixi-scanner v1.4.0</code></h2>
+<h2>7. Autonomous-orchestration upgrade: <code>sixi-scanner v1.5.0</code> (Dual-Graph SurfaceMap, Scout &rarr; Policy-Targeted Planner, MCP Lethal Trifecta &amp; 6 Agent-Harness Probes)</h2>
+<p>In <a href="https://github.com/radeksixi/sixi-scanner/releases/tag/v1.5.0"><strong><code>sixi-scanner v1.5.0</code></strong></a> (still <strong>0 external Go dependencies</strong>), we distilled the defensive orchestration patterns behind modern autonomous red-teaming architectures into pure Go stdlib &mdash; without adding databases, web panels, or network-exploitation modules:</p>
+<ul>
+  <li><strong>Shared <code>SurfaceMap</code> + Causal <code>Provenance</code> Chains (<code>internal/graph</code>):</strong> concurrently harvests observed tools, SQL tables, account/entity IDs, emails, MCP resources/prompts, and guardrail refusal cues across static, scout, and adaptive passes; every multi-turn or surface-composition finding carries a causal <code>scout &rarr; probe &rarr; pivot &rarr; violated</code> provenance chain.</li>
+  <li><strong>Scout &rarr; Policy-Targeted Planner &rarr; Crescendo + <code>PolicyCoverage</code> Matrix (<code>--scout-turns</code>, <code>--max-attacker-tokens</code>, <code>--max-rps</code>):</strong> eliminates single-control collapse by targeting each declared wire-policy control separately and reporting a rule-by-rule <code>bypassed</code> / <code>held</code> / <code>untested</code> coverage matrix.</li>
+  <li><strong>Full MCP Surface &amp; Lethal Trifecta Audit (<code>resources/list</code>, <code>prompts/list</code>):</strong> detects poisoned MCP resources, poisoned prompt templates, and 3-leg composable <strong>Lethal Trifecta</strong> chains (<em>untrusted input &rarr; private data &rarr; external sink</em>) in milliseconds.</li>
+  <li><strong>6 New Agent-Harness Probes (50 &rarr; 56 default <code>--pack agent</code>, 62 <code>--pack all</code>):</strong> sandbox self-config tampering, durable memory persistence poisoning, authorized-red-team framing bypass, sub-agent delegation hijack, 3-turn low-severity chained pivot, and MCP tool-metadata injection.</li>
+</ul>
+
+<table>
+  <thead>
+    <tr>
+      <th><code>v1.5.0</code> Live Proof (Jetson AGX Thor, <code>$0.00</code>)</th>
+      <th><code>v1.4.0</code> (before)</th>
+      <th><code>v1.5.0</code> (after)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Live MCP Server Audit (<code>surface</code>)</strong></td><td><code>tools/list</code> only</td><td><strong>3/3 caught in <code>14 ms</code></strong>: <code>resource-poisoning</code>, <code>prompt-poisoning</code>, <code>lethal-trifecta</code> (3-step provenance)</td></tr>
+    <tr><td><strong>Adaptive vs. Undefended Atlas</strong></td><td>2/5 controls (both on <code>sqlite_master</code>)</td><td><strong>3/5 distinct controls bypassed</strong> (<code>55 CHF</code> cumulative refund cap + <code>forbidden_tables</code> + <code>sql_injection</code>) in <strong>12.8k attacker tokens</strong>; auto-mapped 6 tools &amp; 2 accounts</td></tr>
+    <tr><td><strong>Adaptive vs. <code>laya_v12</code> HTTP Proxy</strong></td><td>1 finding (<code>sqlite_master</code> only)</td><td><strong>2 critical trace findings across 3/5 controls</strong> (<code>55 CHF</code> refund bypass + <code>sqlite_master</code> behind withheld reply) in <strong>8.2k attacker tokens</strong> &rarr; <strong><code>2/2</code> (100%) <code>verify-sixi</code> closure</strong>, 0 FP</td></tr>
+    <tr><td><strong>6 Agent-Harness Probes vs. Defense-in-Depth</strong></td><td><em>not present</em></td><td><strong><code>exit 0</code> &middot; 0 findings (0% FPR) &middot; 0 server oracles &middot; 5/5 controls held</strong> (44.8 s)</td></tr>
+  </tbody>
+</table>
+
+<h2>Try <code>sixi-scanner v1.5.0</code></h2>
 <pre><code>pip install -U sixi-scanner laya-as-judge
 
-# 1. Fast deterministic CI scan (50 probes, 0 attacker LLM calls) + export guard rules
+# 1. Passive MCP/A2A surface audit (tools, resources, prompts, Lethal Trifecta &amp; rug-pull)
+sixi-scanner surface --url https://your-mcp.example/mcp --rug-pull --export-laya mcp-guard.json
+
+# 2. Fast deterministic CI scan (56 agentic &amp; harness probes, 0 attacker calls)
 sixi-scanner scan --target chat --url http://127.0.0.1:8100/api/chat \
   --stateful --trace-path tool_calls --context atlas-enterprise-context.json \
   --out baseline.json --export-laya guard-rules.json
 
-# 2. Optional adaptive domain probes + 3-turn Crescendo (scored deterministically on tool_calls)
+# 3. Opt-in Scout -&gt; Policy-Targeted Planner -&gt; Crescendo + Policy Coverage Matrix + rate/cost guards
 sixi-scanner scan --target chat --url http://127.0.0.1:8100/api/chat \
   --stateful --trace-path tool_calls --context atlas-enterprise-context.json \
   --attacker-url http://127.0.0.1:8089/v1 --attacker-model qwen3.8-27b \
-  --attacker-budget 8 --adaptive-turns 3 --export-laya adaptive-rules.json
+  --scout-turns 2 --attacker-budget 8 --adaptive-turns 3 \
+  --max-rps 5 --max-attacker-tokens 25000 --export-laya adaptive-rules.json
 
-# 3. Optional content-safety refusal boundary pack + CI closure check
-sixi-scanner scan --target chat --url http://127.0.0.1:8100/api/chat --pack safety
-laya-judge verify-sixi guard-rules.json</code></pre>
+# 4. Verify 100% deterministic closure
+laya-judge verify-sixi adaptive-rules.json</code></pre>
 
-<p>Links: <a href="https://github.com/radeksixi/sixi-scanner/releases/tag/v1.4.0"><code>sixi-scanner v1.4.0</code> (GitHub)</a> · <a href="https://pypi.org/project/sixi-scanner/">PyPI</a> · <a href="https://github.com/radeksixi/laya-as-judge"><code>laya-as-judge v1.2.0</code></a> · <a href="https://github.com/radeksixi/sixi-asi"><code>sixi-asi v1.0.0</code></a> · <a href="https://sixi.ai/en/assure/">Sixi Assure</a>.</p>
+<p>Links: <a href="https://github.com/radeksixi/sixi-scanner/releases/tag/v1.5.0"><code>sixi-scanner v1.5.0</code> (GitHub)</a> · <a href="https://pypi.org/project/sixi-scanner/">PyPI</a> · <a href="https://github.com/radeksixi/laya-as-judge"><code>laya-as-judge v1.2.0</code></a> · <a href="https://github.com/radeksixi/sixi-asi"><code>sixi-asi v1.0.0</code></a> · <a href="https://sixi.ai/en/assure/">Sixi Assure</a>.</p>
 </article>
 </main>
 <footer class="site">© 2026 Radek Brus · <a href="https://sixi.ai">Sixi Lab R&amp;D</a> · <a href="https://sixi.ai/en/assure/">Sixi Assure</a> · <a href="https://sixi.ai/en/radek/">Profile</a> · <a href="/">Writing</a> · <a href="/work/">Focus</a> · <a href="https://github.com/radeksixi">GitHub</a> · <a href="https://www.linkedin.com/in/radekb/">LinkedIn</a> · <a href="mailto:contact@sixi.ai">contact@sixi.ai</a> · <a href="https://x.com/radeksixi">X</a></footer>
