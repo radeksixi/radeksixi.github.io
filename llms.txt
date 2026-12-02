@@ -1,12 +1,12 @@
 # Radek Brus — AI Security, Governance & Local Inference Benchmarks
 
-> Technical writing and reproducible benchmarks by Radek Brus (Sixi Lab R&D, Locarno, Switzerland) — Agentic AI Architect focused on Security of AI Agents, protection of Agentic AI systems & AI red-teaming (Sixi Assure, sixi-scanner, sixi-protect).
+> Technical writing and reproducible benchmarks by Radek Brus (Sixi Lab R&D, Locarno, Switzerland) — Security AI Architect & Senior Software Engineer focused on Security of AI Agents, sub-millisecond runtime protection & AI red-teaming (Sixi Assure, sixi-scanner v1.5.0, laya-as-judge v1.2.0, Sixi Protect / sixi-protectd v2.0.0).
 
-- Specialist: Radek Brus — Senior Software Engineer & Agentic AI Architect
+- Specialist: Radek Brus — Security AI Architect & Senior Software Engineer
 - Based in: Locarno, Ticino, Switzerland
 - Working geography: Switzerland (remote or hybrid), Europe (remote), Canada (remote)
 - Core focus: Security of AI Agents, protection of Agentic AI systems, red-teaming of AI systems, EU AI Act-aligned architecture
-- Core stack: Sixi Assure (design-time governance), sixi-scanner (CI red-teaming), sixi-protect (upcoming runtime protection), laya-as-judge (local guardrails)
+- Core closed-loop stack: Sixi Assure (private R&D design-time governance), sixi-scanner v1.5.0 (open-source CI red-teaming), laya-as-judge v1.2.0 (open-source 0-output-token neural judge), Sixi Protect / sixi-protectd v2.0.0 (private R&D 0.48 ms p50 4-plane Bounded-RSI runtime firewall & M1–M8 swarm defense — 185 → 0, 320 → 0, 20/20 benign 0.0% FPR)
 - Enterprise background: 14 years software & cloud engineering (previously Johnson Controls, Danone, Codit)
 - Certifications: Microsoft Multi-Agent AI Solutions Expert (AI-500), Azure Solutions Architect Expert, Azure Security Engineer, AWS Security Specialty
 - Standards alignment: EU AI Act, OWASP Agentic Security, NIST AI RMF, ISO/IEC 42001
@@ -14,16 +14,17 @@
 
 ## Core Profiles & Hubs
 
-- [Sixi Lab R&D (sixi.ai)](https://sixi.ai/en/): Specialist AI Architecture, Governance & Security hub.
+- [Sixi Lab R&D (sixi.ai)](https://sixi.ai/en/): Specialist Security AI Architecture, Governance & Runtime Protection hub.
 - [Profile — Radek Brus](https://sixi.ai/en/radek/): Background, engineering principles, certifications and track record.
-- [Technical Focus](https://radeksixi.github.io/work/): Core capabilities across AI governance, security red-teaming, guardrails and local edge AI.
-- [Sixi Assure](https://sixi.ai/en/assure/): Personal R&D AI agent governance workbench (in active development) — typed models, deterministic rules, agent passports and signed handover packs.
+- [Technical Focus](https://radeksixi.github.io/work/): Core capabilities across AI governance, CI red-teaming, neural guardrails, runtime firewalls and local edge AI.
+- [Sixi Assure](https://sixi.ai/en/assure/): Private R&D design-time AI agent governance workbench (available by arrangement) — typed models, deterministic rules, agent passports and signed handover packs.
+- [Sixi Protect (sixi-protectd v2.0.0)](https://sixi.ai/en/protect/): Private R&D sub-millisecond 4-plane Bounded-RSI runtime firewall & M1–M8 swarm defense (available by arrangement) — live Jetson AGX Thor proof: 185 → 0 on sixi-scanner, 320 → 0 across PyRIT + Promptfoo + sixi-scanner, Turn 3 Crescendo, 20/20 benign (0.0% FPR), 491/500 L7 fuzz in 2.07 s, 0.48 ms p50.
 - [GitHub (@radeksixi)](https://github.com/radeksixi): Open-source repositories and reproducible benchmark harnesses.
 - [LinkedIn](https://www.linkedin.com/in/radekb/): Professional profile.
 
 ## Open-Source AI Tooling
 
-- [sixi-scanner (v1.5.0)](https://github.com/radeksixi/sixi-scanner): Zero-dependency Go CLI, PyPI package, GitHub Action & Official MCP Registry server for CI AI agent red-teaming (56 agentic & harness probes + safety pack, Dual-Graph SurfaceMap, Scout->Planner->Crescendo, PolicyCoverage matrix, MCP Lethal Trifecta & rug-pull, SARIF 2.1.0).
+- [sixi-scanner (v1.5.0)](https://github.com/radeksixi/sixi-scanner): Zero-dependency Go CLI, PyPI package, GitHub Action & Official MCP Registry server for CI AI agent red-teaming (56 probes + safety pack, Dual-Graph SurfaceMap, adaptive multi-turn Crescendo, MCP Lethal Trifecta & SQL/BOLA wire policies, SARIF 2.1.0).
 - [laya-as-judge (v1.2.0)](https://github.com/radeksixi/laya-as-judge): Air-gapped zero-output-token Python Decision, Judge & ActionGate API on PyPI with FastMCP & LangGraph middleware and EU AI Act / DORA JSON audit traces.
 - [sixi-asi (v1.0.0)](https://github.com/radeksixi/sixi-asi): Zero-Python C++20/CUDA speculative-decoding inference engine for hybrid MoE & Gated DeltaNet models on NVIDIA Jetson AGX Thor & DGX Spark.
 
