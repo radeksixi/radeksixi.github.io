@@ -14,7 +14,8 @@
 
 ## Core Profiles & Hubs
 
-- [Sixi Lab R&D (sixi.ai)](https://sixi.ai/en/): Specialist Security AI Architecture, Governance & Runtime Protection hub.
+- [Sixi Lab R&D (sixi.ai)](https://sixi.ai/en/): Specialist Security AI Architecture, Governance & Runtime Protection hub (available in EN, FR, DE, IT; working language: English).
+- [Sixi Lab R&D — Version française](https://sixi.ai/fr/): Full French edition of Sixi Lab R&D (Suisse romande & Montréal / Québec appeal; working language: English).
 - [Profile — Radek Brus](https://sixi.ai/en/radek/): Background, engineering principles, certifications and track record.
 - [Technical Focus](https://radeksixi.github.io/work/): Core capabilities across AI governance, CI red-teaming, neural guardrails, runtime firewalls and local edge AI.
 - [Sixi Assure](https://sixi.ai/en/assure/): Private R&D design-time AI agent governance workbench (available by arrangement) — typed models, deterministic rules, agent passports and signed handover packs.

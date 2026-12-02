@@ -1,12 +1,13 @@
 :root {
   --bg: #faf9f5; --fg: #111827; --muted: #4b5563; --line: #dcd8cc;
-  --link: #0b5d63; --accent: #0b5d63; --code-bg: #f1efe8; --quote: #f2f0e8;
+  --link: #0b5d63; --accent: #0b5d63; --copper: #9a4526; --code-bg: #f1efe8; --quote: #f2f0e8;
   --surface: #ffffff;
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0b1018; --fg: #e6edf3; --muted: #9ca3af; --line: #232c3a;
-    --link: #5eead4; --accent: #5eead4; --code-bg: #131b26; --quote: #111827;
+    --link: #5eead4; --accent: #5eead4; --copper: #f2a679; --code-bg: #131b26; --quote: #111827;
     --surface: #111827;
   }
 }
@@ -39,7 +40,11 @@ pre code { background: none; padding: 0; border-radius: 0; word-break: normal; f
 table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px; line-height: 1.45; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-weight: 600; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
-blockquote, .note { margin: 24px 0; padding: 14px 18px; background: var(--quote); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+.coords-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 26px 0 -18px; font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--copper); }
+.coords-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--copper); display: inline-block; }
+.coords-whisper { font: italic 400 15px/1.4 var(--serif); text-transform: none; letter-spacing: 0; color: var(--copper); }
+blockquote, .note { margin: 24px 0; padding: 14px 18px; background: var(--quote); border-left: 3px solid var(--copper); border-radius: 0 8px 8px 0; }
+blockquote { font-family: var(--serif); font-style: italic; }
 blockquote p:first-child, .note p:first-child { margin-top: 0; }
 blockquote p:last-child, .note p:last-child { margin-bottom: 0; }
 .takeaway { font-weight: 600; }
