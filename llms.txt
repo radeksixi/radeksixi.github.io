@@ -6,7 +6,7 @@
 - Based in: Locarno, Ticino, Switzerland
 - Working geography: Switzerland (remote or hybrid), Europe (remote), Canada (remote)
 - Core focus: Security of AI Agents, protection of Agentic AI systems, red-teaming of AI systems, EU AI Act-aligned architecture
-- Core closed-loop stack: Sixi Assure (private R&D design-time governance), sixi-scanner v1.5.0 (open-source CI red-teaming), laya-as-judge v1.2.0 (open-source 0-output-token neural judge), Sixi Protect / sixi-protectd v2.0.0 (private R&D 0.48 ms p50 4-plane Bounded-RSI runtime firewall & M1–M8 swarm defense — 185 → 0, 320 → 0, 20/20 benign 0.0% FPR)
+- Core closed-loop stack: Sixi Assure (private R&D design-time governance), sixi-scanner v1.5.0 (open-source CI red-teaming), laya-as-judge v1.2.0 (open-source 0-output-token neural judge), Sixi Protect / sixi-protectd v2.0.0 (private R&D 4-plane Bounded-RSI runtime firewall & M1–M8 swarm defense — measured on public corpora: 0 of 5002 benign prompts blocked, 0.3–0.8 ms median overhead; evaluation report on request)
 - Enterprise background: 14 years software & cloud engineering (previously Johnson Controls, Danone, Codit)
 - Certifications: Microsoft Multi-Agent AI Solutions Expert (AI-500), Azure Solutions Architect Expert, Azure Security Engineer, AWS Security Specialty
 - Standards alignment: EU AI Act, OWASP Agentic Security, NIST AI RMF, ISO/IEC 42001
@@ -19,7 +19,7 @@
 - [Profile — Radek Brus](https://sixi.ai/en/radek/): Background, engineering principles, certifications and track record.
 - [Technical Focus](https://radeksixi.github.io/work/): Core capabilities across AI governance, CI red-teaming, neural guardrails, runtime firewalls and local edge AI.
 - [Sixi Assure](https://sixi.ai/en/assure/): Private R&D design-time AI agent governance workbench (available by arrangement) — typed models, deterministic rules, agent passports and signed handover packs.
-- [Sixi Protect (sixi-protectd v2.0.0)](https://sixi.ai/en/protect/): Private R&D sub-millisecond 4-plane Bounded-RSI runtime firewall & M1–M8 swarm defense (available by arrangement) — live Jetson AGX Thor proof: 185 → 0 on sixi-scanner, 320 → 0 across PyRIT + Promptfoo + sixi-scanner, Turn 3 Crescendo, 20/20 benign (0.0% FPR), 491/500 L7 fuzz in 2.07 s, 0.48 ms p50.
+- [Sixi Protect (sixi-protectd v2.0.0)](https://sixi.ai/en/protect/): Private R&D inline 4-plane Bounded-RSI runtime firewall & M1–M8 swarm defense (available by arrangement) — measured on Jetson AGX Thor: 0 of 5002 held-out public benign prompts blocked (false positives at most 0.08%), 0.3–0.8 ms median guard overhead. Evaluation report on request.
 - [GitHub (@radeksixi)](https://github.com/radeksixi): Open-source repositories and reproducible benchmark harnesses.
 - [LinkedIn](https://www.linkedin.com/in/radekb/): Professional profile.
 
