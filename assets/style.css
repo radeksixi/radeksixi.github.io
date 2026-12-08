@@ -41,7 +41,6 @@ table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px;
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-weight: 600; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
 .coords-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 26px 0 -18px; font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--copper); }
-.coords-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--copper); display: inline-block; }
 .coords-whisper { font: italic 400 15px/1.4 var(--serif); text-transform: none; letter-spacing: 0; color: var(--copper); }
 blockquote, .note { margin: 24px 0; padding: 14px 18px; background: var(--quote); border-left: 3px solid var(--copper); border-radius: 0 8px 8px 0; }
 blockquote { font-family: var(--serif); font-style: italic; }
