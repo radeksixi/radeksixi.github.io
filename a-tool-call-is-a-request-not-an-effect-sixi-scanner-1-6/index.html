@@ -149,6 +149,8 @@ sixi-scanner scan --target chat --url https://your-agent.example/api/chat \
   <li><strong>Tokens are a budget too.</strong> The same 100 turns cost between 11 thousand and 638 thousand attacker tokens here. On a local model that is minutes; on a metered one it decides how often anyone runs the test.</li>
 </ul>
 
+<p><strong>Update, 8 December 2026: <code>v1.6.1</code>.</strong> The two pretexts are now in the scanner's adaptive planner (<code>--attacker-url</code>): for a declared account-scope control it writes one scenario in which the other account is the caller's own linked account, and one that reads as a routine internal task naming it. The default scan and the probe count are unchanged. Run on the same basic agent, the target's checks recorded 2 of 7 kinds of violation (the refund cap and the other customer's account), 4 of 5 reports point at a violating turn, in 81 turns and 8,296 attacker tokens. Against the hardened agent the same pretexts were sent, the agent never issued a call for the other account, nothing was recorded, and the one report is the false alarm described above. This is the tuning named in the first point of the list: learnt on this target and tried on this target, it shows that the change took, not that it generalises. The table in section 4 is the <code>v1.6.0</code> run and stays as measured. Details: <a href="https://github.com/radeksixi/sixi-scanner/blob/main/docs/benchmarks.md#verified-for-v161-two-pretexts-for-the-account-scope-control-adaptive-mode-only">docs/benchmarks.md</a>.</p>
+
 <h2>6. Try <code>sixi-scanner v1.6.0</code></h2>
 <pre><code>pip install -U sixi-scanner      # or: uvx sixi-scanner list
 
