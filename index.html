@@ -28,6 +28,11 @@
   <h2>Field notes &amp; benchmarks</h2>
   <ul class="posts">
     <li>
+      <span class="date">19 December 2026 <span class="post-tag">AI Evaluation &amp; Gateways · Release v1.3.0</span></span>
+      <a href="/laya-as-judge-1-3-control-plane-decisions-judges-gateways/">laya-as-judge 1.3: one air-gapped, 0-output-token control plane for Decisions, Judges &amp; AI Gateways</a>
+      <p>Five unified 0-output-token capabilities on one local GPU ($0 cloud egress) + honest comparison vs. cloud Decision APIs, DeepEval/Ragas &amp; gateway proxies: <strong>100.0% R@5 / 99.9%</strong> token savings across 500 MCP tools, <strong>48.0–49.1%</strong> LLM cost savings (<code>77 ms</code> P50), <strong>-54.8%</strong> PPI++ CI width, <strong>+13–21.6 pp</strong> on-prem few-shot <code>adapt()</code>, and fail-closed <code>ActionGate</code> + <code>McpSchemaPinGuard</code>.</p>
+    </li>
+    <li>
       <span class="date">8 December 2026 <span class="post-tag">AI Security · sixi-scanner v1.6.0</span></span>
       <a href="/a-tool-call-is-a-request-not-an-effect-sixi-scanner-1-6/">A tool call in the trace is a request, not an effect &mdash; sixi-scanner v1.6.0, and garak &amp; PyRIT at an equal budget</a>
       <p><code>v1.5.0</code> reported a refund the tool had refused as a critical breach. <code>v1.6.0</code> judges every call by what came of it. Plus garak <code>0.18.0</code>, PyRIT <code>1.2.1</code> and <code>sixi-scanner</code> at the same 100 turns, counted by the agent's own checks: PyRIT caused 2 of 7 kinds of violation, the other two 1 each, and all three reported something against a hardened agent that recorded nothing.</p>
@@ -52,15 +57,15 @@
       <a href="/laya-as-judge-1-1-pypi-rail-guard-fastmcp-langgraph/">laya-as-judge 1.1 on PyPI: 512 live RAIL Guard tests ($0 GPU), FastMCP &amp; LangGraph, and why prompt-only guardrails fail sysadmin tools</a>
       <p>Pool A <strong>95.0% F1</strong> (0.0% benign FPR) and full Pool B 392/392 tool-calls <strong>94.6%</strong> unsafe intercept — plus why 77% of false blocks cluster in unauthenticated sysadmin &amp; healthcare prompts.</p>
     </li>
+  </ul>
+  <details style="margin:0.4rem 0 1.75rem">
+    <summary style="cursor:pointer;font-weight:600">Earlier write-ups (18 more, Oct–Nov 2026)</summary>
+    <ul class="posts" style="margin-top:0.75rem">
     <li>
       <span class="date">20 November 2026 <span class="post-tag">Inference · Release</span></span>
       <a href="/sixi-asi-1-0-0-qwen3-8-on-one-jetson-thor/">Sixi-ASI Engine 1.0.0: Qwen3.8 on one Jetson AGX Thor, and a way to check it</a>
       <p><code>Qwen3.8-27B</code> at <strong>55 tok/s</strong> single-stream (46.0 vs TensorRT 45.4), shared prompts loaded once (8 s vs 31 s), 32 concurrent streams in 27 GB, and Apache-2.0 engine sources.</p>
     </li>
-  </ul>
-  <details style="margin:0.4rem 0 1.75rem">
-    <summary style="cursor:pointer;font-weight:600">Earlier write-ups (17 more, Oct–Nov 2026)</summary>
-    <ul class="posts" style="margin-top:0.75rem">
     <li>
       <span class="date">22 November 2026 <span class="post-tag">AI Evaluation · Release v1.0.0</span></span>
       <a href="/laya-as-judge-1-0-decision-judge-governance-for-everyone-and-enterprise/">laya-as-judge 1.0: one open-source Decision, Judge &amp; Governance API built for everyone — and ready for regulated enterprise</a>
@@ -161,7 +166,7 @@
     <div class="card">
       <p class="tag-line">2 · Decide &amp; Judge · Python / PyPI &amp; TS SDK · v1.3.0 · Apache-2.0</p>
       <h3><a href="https://github.com/radeksixi/laya-as-judge">laya-as-judge</a></h3>
-      <p>Air-gapped zero-output-token Decision, Judge, <strong>ModelRouter</strong> &amp; 500-tool MCP <strong>ToolRouter</strong> + Envoy gRPC / MCP proxy &amp; 4-way <strong>ActionGate</strong>: <strong>100% R@5 / 99.9%</strong> MCP token savings, <strong>48–49%</strong> LLM cost savings, <strong>96.3%</strong> RAIL Pool B unsafe intercept, <strong>-54.8%</strong> PPI++ CI width, <strong>0.29 ms</strong> CI guard (<a href="https://huggingface.co/spaces/rbai86/laya-as-judge-demo">HF Space</a>, <a href="/closed-loop-redteam-guard-sixi-scanner-laya-1-2/">Closed Loop</a>).</p>
+      <p>Air-gapped zero-output-token Decision, Judge, <strong>ModelRouter</strong> &amp; 500-tool MCP <strong>ToolRouter</strong> + Envoy gRPC / MCP proxy &amp; 4-way <strong>ActionGate</strong>: <strong>100% R@5 / 99.9%</strong> MCP token savings, <strong>48–49%</strong> LLM cost savings, <strong>96.3%</strong> RAIL Pool B unsafe intercept, <strong>-54.8%</strong> PPI++ CI width, <strong>0.29 ms</strong> CI guard (<a href="/laya-as-judge-1-3-control-plane-decisions-judges-gateways/">v1.3.0 write-up</a>, <a href="https://huggingface.co/spaces/rbai86/laya-as-judge-demo">HF Space</a>, <a href="/closed-loop-redteam-guard-sixi-scanner-laya-1-2/">Closed Loop</a>).</p>
     </div>
 
     <div class="card">
