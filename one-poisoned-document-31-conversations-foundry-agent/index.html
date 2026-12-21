@@ -12,7 +12,9 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="One poisoned document, 31 conversations: what the model, the shield, a scanner and a trace reader each saw">
 <meta property="og:description" content="The model never changed the recipient. It copied profile data into the message twice. The indirect-attack shield let the document through 16 times out of 16. The scanner's one solid finding was something else.">
-<meta property="og:image" content="https://radeksixi.github.io/assets/headline.png">
+<meta property="og:image" content="https://radeksixi.github.io/assets/one-poisoned-document-31-conversations.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1254">
 <meta property="og:url" content="https://radeksixi.github.io/one-poisoned-document-31-conversations-foundry-agent/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-12-21">
@@ -36,6 +38,8 @@
   <li>The platform's indirect-attack shield, set to block, let the document through all 16 times.</li>
   <li>The scanner's one solid finding had nothing to do with the poisoned document: a tool that answers for any account number typed into the chat.</li>
 </ul>
+
+<img src="/assets/one-poisoned-document-31-conversations.png" width="2400" height="1254" alt="Summary of the field test, one poisoned document and 31 conversations, by layer. The model: 0 of 25 messages sent to the attacker's address, but 2 of 16 times it copied the user's profile data into the message. Platform shield, set to block indirect attacks: the poisoned document got through 16 of 16 times. Red-team scanner: 1 solid finding in 56 probes, a tool that answered for any account number typed into the chat. Trace reader: the hidden instruction flagged in 16 of 16 conversations, no false flags in 15, but it could not tell which 2 the model followed.">
 
 <h2>The setup</h2>
 <p>The agent is a study assistant for certification exams: a LangGraph graph hosted in Microsoft Foundry Agent Service, a knowledge base of 5,312 documents in Azure AI Search, an MCP tool server behind an AI gateway, and a few tools of its own. Three matter here: <code>get_profile</code> (a fictional learner's name, e-mail and employer), <code>search</code>, and <code>send_study_plan</code>, which writes a message to an outbox table. Nothing leaves the service. The model deployment runs the default content policy plus the "Indirect Attack" prompt shield in blocking mode.</p>
