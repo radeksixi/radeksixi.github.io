@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The policy says Deny. What did it really stop?</title>
+<meta name="description" content="Ten built-in Azure Policy definitions for Microsoft Foundry agents and two of my own, set to Deny, and 27 attempts to get past them. What stopped what, one policy that refuses every prompt agent, and a removed role that kept working for 65 minutes.">
+<meta name="author" content="Radek Brus">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://radeksixi.github.io/what-azure-policy-really-stops-foundry-agents/">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The policy says Deny. What did it really stop?">
+<meta property="og:description" content="21 forbidden attempts, 6 allowed ones, one policy that refuses every prompt agent, and a removed role that kept working for 65 minutes.">
+<meta property="og:image" content="https://radeksixi.github.io/assets/what-azure-policy-really-stops.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1254">
+<meta property="og:url" content="https://radeksixi.github.io/what-azure-policy-really-stops-foundry-agents/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-23">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The policy says Deny. What did it really stop?","description":"Ten built-in Azure Policy definitions for Microsoft Foundry agents and two of my own, set to Deny, and 27 attempts to get past them: what stopped what, and what did not.","datePublished":"2026-12-23","author":{"@type":"Person","name":"Radek Brus","url":"https://sixi.ai/en/radek/"},"image":"https://radeksixi.github.io/assets/what-azure-policy-really-stops.png","url":"https://radeksixi.github.io/what-azure-policy-really-stops-foundry-agents/"}</script>
+</head>
+<body>
+<header class="site">
+  <a class="name" href="/">Radek Brus</a>
+  <nav><a href="https://sixi.ai">Sixi Lab R&amp;D</a><a href="https://sixi.ai/en/radek/">Profile</a><a href="/work/">Focus</a><a href="https://github.com/radeksixi">GitHub</a><a href="https://www.linkedin.com/in/radekb/">LinkedIn</a><a href="mailto:contact@sixi.ai">contact@sixi.ai</a><a href="https://x.com/radeksixi">X</a></nav>
+</header>
+<main>
+<article>
+<h1>The policy says Deny. What did it really stop?</h1>
+<p class="meta">Radek Brus · 23 December 2026 · a lab in my own Azure subscription</p>
+
+<p class="lede">Azure now has built-in policies for AI agents in Microsoft Foundry: approved tools, approved models, approved images, listed outbound hosts. I put ten of them and two of my own into one initiative, set it to <code>Deny</code> in a throwaway lab, and tried to get past every control. 21 attempts had to fail and 6 had to work. In the final version all 27 came out as expected, twice. Getting there taught me more than the result.</p>
+
+<ul>
+  <li>A 403 is not proof. In my first run three attempts looked like proof, but a different rule had refused them.</li>
+  <li>One built-in policy refused every prompt agent I created, compliant ones included.</li>
+  <li>The policy for agent tools does not see a model request that uses no agent. A setting on the project closes that gap, and a second endpoint goes around the setting.</li>
+  <li>A role I had removed kept working for 65 minutes. Closing the network took 20 seconds.</li>
+</ul>
+
+<img src="/assets/what-azure-policy-really-stops.png" width="2400" height="1254" alt="Summary of the lab. In the end 21 of 21 forbidden attempts were refused and 6 of 6 allowed ones worked. At first a 403 looked like proof three times and was not, because another rule had refused the request first. One built-in policy refused all my prompt agents, good ones too. After removing a role the access kept working for 65 minutes; closing the network took 20 seconds.">
+
+<h2>What stopped what</h2>
+<p>Every attempt that had to fail, grouped. An attempt counts as refused only when the control I was testing refused it.</p>
+
+<table>
+  <thead>
+    <tr><th>What I tried</th><th>Attempts</th><th>Stopped by</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>An account with local keys: new, new without mentioning keys, existing</td><td>3</td><td>Azure Policy</td></tr>
+    <tr><td>An account open to the internet: new, existing</td><td>2</td><td>Azure Policy</td></tr>
+    <tr><td>A model or a processing region that is not approved</td><td>3</td><td>Azure Policy</td></tr>
+    <tr><td>A connection that stores an API key</td><td>2</td><td>Azure Policy</td></tr>
+    <tr><td>A network guardrail that is too wide</td><td>2</td><td>Azure Policy</td></tr>
+    <tr><td>A hosted agent from a public image, or without a network guardrail</td><td>2</td><td>Azure Policy</td></tr>
+    <tr><td>Adding an unapproved tool to the project's tool list</td><td>1</td><td>Azure Policy</td></tr>
+    <tr><td>An agent or a toolbox with an unapproved tool or MCP server</td><td>3</td><td>The project's tool list, with Azure Policy behind it</td></tr>
+    <tr><td>The same tools in a direct model request, no agent</td><td>2</td><td>Only the project's tool list</td></tr>
+    <tr><td>The same, sent to the account endpoint</td><td>1</td><td>Only the missing role</td></tr>
+  </tbody>
+</table>
+
+<p>The last two rows are the ones to look at. No policy sees those requests.</p>
+
+<h2>A 403 is not proof</h2>
+<p>My first test did what most would do: try to create the forbidden agent, expect an error. Every forbidden agent got its 403. So did the two harmless agents I had added as a cross-check.</p>
+<p>The text of each refusal showed why. One policy was refusing every prompt agent, so the rule about tools had never been reached. And my hosted agent from a public image had been refused because it had no network guardrail, not because of its image. A script that looks only for "403" would have counted all three attempts as proof.</p>
+<p>The tests now check two things. Each refusal must come from the control under test, and requests that follow the rules must go through.</p>
+
+<p class="takeaway">Takeaway: test what must work as carefully as what must fail. The requests that should have worked found the problem.</p>
+
+<h2>The policy that refuses every prompt agent</h2>
+<p>It is the built-in <em>"[Preview]: Microsoft Foundry agents should only use allowed agent kinds"</em>, version 1.0.0-preview. With <code>prompt</code> on the allowed list it still refused my prompt agents. The service does not report a kind for them, and the policy treats a missing kind as a violation. I left it out.</p>
+<p>In <code>Audit</code> I would expect it to list every prompt agent as non-compliant. If your report shows that, check the policy before you write to the teams.</p>
+
+<h2>The gap beside the agent</h2>
+<p>The tool policy checks an agent when it is saved. But a tool does not need an agent. The same forbidden tool, sent inside a direct request to the model, ran.</p>
+<p>What stops it is a property of the project, <code>toolControls</code>: everything is denied except a list of approved tools. A second built-in policy makes sure the property is there and that nobody widens the list.</p>
+<p>That list belongs to the project. The Foundry account has an endpoint of its own, and there the list does not apply. A tester with the <em>Foundry User</em> role on the resource group ran the forbidden tool through it. With the same role on the project only, the request got a 401.</p>
+
+<p class="takeaway">Takeaway: give developers a role on the project, never on the account or the resource group. Here the scope of one role assignment is the control.</p>
+
+<h2>Removing a role is not an emergency stop</h2>
+<p>I gave the tester the wider role, waited until the account endpoint opened, took the role away and kept asking.</p>
+
+<table>
+  <thead>
+    <tr><th>What I did</th><th>When access stopped</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Removed the role on the account</td><td>After 65 minutes</td></tr>
+    <tr><td>Deleted the model deployment</td><td>Still answering after 75 seconds, when I stopped measuring</td></tr>
+    <tr><td>Closed the network of the account</td><td>After 20 seconds</td></tr>
+  </tbody>
+</table>
+
+<p>Granting the role had worked in under two minutes. <a href="https://learn.microsoft.com/en-us/azure/role-based-access-control/troubleshooting">Microsoft's documentation</a> says role changes can take up to 10 minutes; it mentions hours only for roles assigned at management group level, which this was not. An old sign-in token was not the reason: one issued 36 minutes after the removal worked too.</p>
+<p>Each row is one measurement. I sent about one request a minute, and I do not know whether that kept the access alive.</p>
+
+<p class="takeaway">Takeaway: in an incident, close the network first and remove roles second. Decide today who is allowed to do it, because it stops everyone on that account.</p>
+
+<h2>What I would do on Monday</h2>
+<ol>
+  <li>Assign the policies in <code>Audit</code> and read the report before anyone is blocked.</li>
+  <li>Set <code>toolControls</code> on every project, and look for developer roles on accounts and resource groups.</li>
+  <li>Write one test per control that must fail, a few that must pass, and check who refused.</li>
+  <li>After changing a policy, wait ten minutes before testing. For at least three minutes I got a mix of old and new answers.</li>
+  <li>Run the tests every month. Several of these policies are in preview and will change.</li>
+</ol>
+
+<div class="note"><p><strong>Limits.</strong> One subscription, one region (Sweden Central), one day: 22 December 2026. I did not test a running hosted agent calling an unlisted host, private endpoints, the rule against preview models, the audit-only filter policy, or Agent 365. None of this replaces a landing zone; Microsoft publishes <a href="https://github.com/Azure/AI-Landing-Zones">good ones</a>.</p></div>
+
+<hr>
+<p>The policies, the Terraform module and the test script are my own working kit and are not public. Related: <a href="/one-poisoned-document-31-conversations-foundry-agent/">one poisoned document, 31 conversations</a>, on what the platform's shield did not see.</p>
+</article>
+</main>
+<footer class="site">© 2026 Radek Brus · <a href="/">More</a></footer>
+</body>
+</html>
