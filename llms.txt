@@ -4,7 +4,7 @@
 
 - Specialist: Radek Brus — Principal AI Architect & Senior Software Engineer (focus: Agentic AI & Agentic AI Security)
 - Based in: Locarno, Ticino, Switzerland
-- Open to roles in: Switzerland, Europe and Canada
+- Open to roles in: Switzerland
 - Core focus: Agentic AI & Agentic AI Security — security of AI agents, protection of Agentic AI systems, red-teaming of AI systems, EU AI Act-aligned architecture, and AI factories (AI agents develop software, fixed checks decide what is released)
 - Core closed-loop stack: sixi-scanner v1.8.1 (open-source CI red-teaming), laya-as-judge v1.3.0 (open-source 0-output-token Decision, Judge & gateway routing control plane), and three personal lab projects: AI Factory (an orchestrator in build in which AI agents develop sixi-scanner between fixed checks; nothing released yet), Sixi Assure (free browser workbench that checks an AI or agentic architecture with deterministic rules before it is built) and Sixi Protect (weekend lab project that watches agents in operation from the side and reports; it decides nothing and blocks nothing)
 - Enterprise background: 14 years software & cloud engineering (previously Johnson Controls, Danone, Codit)
@@ -15,7 +15,7 @@
 ## Core Profiles & Hubs
 
 - [Sixi Lab R&D (sixi.ai)](https://sixi.ai/en/): Specialist Agentic AI Architecture, Security, Governance & Monitoring hub (available in EN, FR, DE, IT; working language: English).
-- [Sixi Lab R&D — Version française](https://sixi.ai/fr/): Full French edition of Sixi Lab R&D (Suisse romande & Montréal / Québec appeal; working language: English).
+- [Sixi Lab R&D — Version française](https://sixi.ai/fr/): Full French edition of Sixi Lab R&D (working language: English).
 - [Profile — Radek Brus](https://sixi.ai/en/radek/): Background, engineering principles, certifications and track record.
 - [Technical Focus](https://radeksixi.github.io/work/): Core capabilities across AI governance, CI red-teaming, guardrails, monitoring of agents in operation, AI factories and local edge AI.
 - [AI Factory](https://sixi.ai/en/factory/): Lab project in build since December 2026 (C# and F# on .NET 11, Microsoft Agent Framework, private repository). An orchestrator in which Claude researches, Gemini builds, fixed tests and a benchmark decide, Claude reviews, and a step without AI signs the release. Its first product will be the open-source sixi-scanner. A model can stop a release, not force one. Nothing has been released by it yet.
