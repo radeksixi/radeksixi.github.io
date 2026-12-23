@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 232" width="1000" height="232" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', 'Noto Sans', Arial, sans-serif">
+<title id="t">AI Factory in seven steps</title><desc id="d">Seven steps in a row under one orchestrator: Claude researches, a fixed rule chooses, Gemini builds, fixed checks test and benchmark, Claude reviews, a signing step releases. Failed work goes back to the build step or ends the week without a release.</desc>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#4B5563"/></marker></defs>
+<rect width="1000" height="232" fill="#FAF9F5"/>
+<rect x="5" y="5" width="990" height="42" rx="8" fill="#DDF1EF" stroke="#00727A" stroke-width="1.6"/>
+<rect x="5" y="72" width="130" height="78" rx="8" fill="#FFE7D6" stroke="#B93D0B" stroke-width="1.6"/>
+<rect x="148" y="72" width="130" height="78" rx="8" fill="#DDF1EF" stroke="#00727A" stroke-width="1.6"/>
+<rect x="292" y="72" width="130" height="78" rx="8" fill="#E3EAFD" stroke="#2B4FC2" stroke-width="1.6"/>
+<rect x="435" y="72" width="130" height="78" rx="8" fill="#DFF3E7" stroke="#0F7A4A" stroke-width="1.6"/>
+<rect x="578" y="72" width="130" height="78" rx="8" fill="#DFF3E7" stroke="#0F7A4A" stroke-width="1.6"/>
+<rect x="722" y="72" width="130" height="78" rx="8" fill="#FFE7D6" stroke="#B93D0B" stroke-width="1.6"/>
+<rect x="865" y="72" width="130" height="78" rx="8" fill="#FFF0C2" stroke="#8A5A00" stroke-width="1.6"/>
+<path d="M70 47 L70 71" fill="none" stroke="#4B5563" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M135 111 L147 111" fill="none" stroke="#4B5563" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M278 111 L291 111" fill="none" stroke="#4B5563" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M422 111 L434 111" fill="none" stroke="#4B5563" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M565 111 L577 111" fill="none" stroke="#4B5563" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M708 111 L721 111" fill="none" stroke="#4B5563" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M852 111 L864 111" fill="none" stroke="#4B5563" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#m)"/>
+<path d="M500 150 L500 190 L357 190 L357 151" fill="none" stroke="#4B5563" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m)"/>
+<path d="M643 150 L643 190 L357 190 L357 151" fill="none" stroke="#4B5563" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m)"/>
+<path d="M787 150 L787 190 L357 190 L357 151" fill="none" stroke="#4B5563" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#m)"/>
+<rect x="363" y="198" width="435" height="24" fill="#FAF9F5"/><text x="580" y="215.8" font-size="15" font-weight="600" fill="#111827" text-anchor="middle">Not good enough: back to Build, or no release this week</text>
+<text x="500.0" y="32.3" font-size="18" fill="#00727A" font-weight="650" text-anchor="middle">Orchestrator: Microsoft Agent Framework, .NET 11, C# and F#</text>
+<text x="70.0" y="105.2" font-size="17" fill="#111827" font-weight="650" text-anchor="middle">1 Research</text>
+<text x="70.0" y="129.5" font-size="14.5" fill="#B93D0B" font-weight="650" text-anchor="middle">Claude</text>
+<text x="213.0" y="105.2" font-size="17" fill="#111827" font-weight="650" text-anchor="middle">2 Choose</text>
+<text x="213.0" y="129.5" font-size="14.5" fill="#00727A" font-weight="650" text-anchor="middle">F# rule</text>
+<text x="357.0" y="105.2" font-size="17" fill="#111827" font-weight="650" text-anchor="middle">3 Build</text>
+<text x="357.0" y="129.5" font-size="14.5" fill="#2B4FC2" font-weight="650" text-anchor="middle">Gemini</text>
+<text x="500.0" y="105.2" font-size="17" fill="#111827" font-weight="650" text-anchor="middle">4 Test</text>
+<text x="500.0" y="129.5" font-size="14.5" fill="#0F7A4A" font-weight="650" text-anchor="middle">no AI</text>
+<text x="643.0" y="105.2" font-size="17" fill="#111827" font-weight="650" text-anchor="middle">5 Benchmark</text>
+<text x="643.0" y="129.5" font-size="14.5" fill="#0F7A4A" font-weight="650" text-anchor="middle">no AI</text>
+<text x="787.0" y="105.2" font-size="17" fill="#111827" font-weight="650" text-anchor="middle">6 Review</text>
+<text x="787.0" y="129.5" font-size="14.5" fill="#B93D0B" font-weight="650" text-anchor="middle">Claude</text>
+<text x="930.0" y="105.2" font-size="17" fill="#111827" font-weight="650" text-anchor="middle">7 Release</text>
+<text x="930.0" y="129.5" font-size="14.5" fill="#8A5A00" font-weight="650" text-anchor="middle">no AI</text>
+</svg>

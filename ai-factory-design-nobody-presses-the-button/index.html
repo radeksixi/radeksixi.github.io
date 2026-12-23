@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody presses the button: the design of my AI factory</title>
+<meta name="description" content="An AI factory that should research, build, test, review and release one small improvement to sixi-scanner every week, without input from me. The architecture on Microsoft Agent Framework and .NET 11, who may do what in each step, and what the design does not solve. In build since December 2026.">
+<meta name="author" content="Radek Brus">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://radeksixi.github.io/ai-factory-design-nobody-presses-the-button/">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nobody presses the button: the design of my AI factory">
+<meta property="og:description" content="Seven steps, three of them with an AI model. No AI step has all three: content from outside, the right to change code, and the keys to publish.">
+<meta property="og:image" content="https://radeksixi.github.io/assets/ai-factory-card.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1254">
+<meta property="og:url" content="https://radeksixi.github.io/ai-factory-design-nobody-presses-the-button/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-23">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Nobody presses the button: the design of my AI factory","description":"The architecture of an AI factory on Microsoft Agent Framework and .NET 11, who may do what in each step, and what the design does not solve.","datePublished":"2026-12-23","author":{"@type":"Person","name":"Radek Brus","url":"https://sixi.ai/en/radek/"},"image":"https://radeksixi.github.io/assets/ai-factory-card.png","url":"https://radeksixi.github.io/ai-factory-design-nobody-presses-the-button/"}</script>
+</head>
+<body>
+<header class="site">
+  <a class="name" href="/">Radek Brus</a>
+  <nav><a href="https://sixi.ai">Sixi Lab R&amp;D</a><a href="https://sixi.ai/en/radek/">Profile</a><a href="/work/">Focus</a><a href="https://github.com/radeksixi">GitHub</a><a href="https://www.linkedin.com/in/radekb/">LinkedIn</a><a href="mailto:contact@sixi.ai">contact@sixi.ai</a><a href="https://x.com/radeksixi">X</a></nav>
+</header>
+<main>
+<article>
+<h1>Nobody presses the button: the design of my AI factory</h1>
+<p class="meta">Radek Brus · 23 December 2026 · lab project in build</p>
+
+<p class="lede">I am building an AI factory. Once a week it should look for what is new in attacks on AI agents, build one small improvement into <a href="https://github.com/radeksixi/sixi-scanner"><code>sixi-scanner</code></a>, my open-source red-team scanner, then test it, review it and release it, without input from me. It has been in build since December 2026 and has not released anything yet. This post is the design, and what I know it does not solve.</p>
+
+<ul>
+  <li>Seven steps. Three of them use an AI model: research, build and review.</li>
+  <li>No AI step has all three: content from outside, the right to change code, and the keys to publish.</li>
+  <li>A model can stop a release. No model can force one.</li>
+  <li>A week without a release is a normal result.</li>
+</ul>
+
+<figure>
+<picture>
+  <source media="(max-width: 640px)" srcset="/assets/ai-factory-steps-narrow.svg" width="360" height="640">
+  <img src="/assets/ai-factory-steps.svg" width="1000" height="232" alt="Seven steps under one orchestrator: 1 research by Claude, 2 choice by a rule in F#, 3 build by Gemini, 4 test without AI, 5 benchmark without AI, 6 review by Claude, 7 release without AI. Work that is not good enough goes back to Build, or there is no release this week.">
+</picture>
+<figcaption>The seven steps. <a href="/assets/ai-factory-architecture.png">The full architecture</a> opens as a large picture.</figcaption>
+</figure>
+
+<h2>Who may do what</h2>
+<p>The orchestrator is mine, written on Microsoft Agent Framework and .NET 11. It starts every step as a separate process, passes files between them and saves each result, so that a run can continue after a failure. The rights differ in each step:</p>
+
+<div style="overflow-x:auto">
+<table>
+  <thead>
+    <tr><th>Step</th><th>Runs on</th><th>May write</th><th>Can reach</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1 Research</td><td>Claude</td><td>A list of ideas, in a fixed shape</td><td>The web, reading only</td></tr>
+    <tr><td>2 Choose</td><td>A rule in F#</td><td>One task and its frozen test</td><td>Nothing outside</td></tr>
+    <tr><td>3 Build</td><td>Gemini, in a container</td><td>Code, in its own copy of the repository</td><td>Its model service only</td></tr>
+    <tr><td>4 Test</td><td>The Go toolchain</td><td>A test report</td><td>Nothing outside</td></tr>
+    <tr><td>5 Benchmark</td><td>Known test agents on my hardware</td><td>A comparison with the last version</td><td>Nothing outside</td></tr>
+    <tr><td>6 Review</td><td>Claude</td><td>A verdict with reasons</td><td>Its model service only</td></tr>
+    <tr><td>7 Release</td><td>A signing step, no AI</td><td>The release</td><td>The publishing services, with the keys</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Why the rights are split like this</h2>
+<p>The research step reads the open web. Anyone can put a sentence there that is meant for an AI agent. I know how that goes: in <a href="/one-poisoned-document-31-conversations-foundry-agent/">my own field test</a> a shield set to block let a poisoned document through 16 times out of 16.</p>
+<p>So the design assumes that the research step can be talked into something. It returns ideas in a fixed shape, and a rule in F# picks one small change and freezes the test for it before any code exists. The step that writes code cannot browse and holds no publishing key. The step that holds the keys contains no model at all.</p>
+
+<p class="takeaway">Takeaway: do not ask whether an agent can be fooled. Ask what it can reach when it is.</p>
+
+<h2>Why two languages</h2>
+<p>C# starts the agents and talks to the framework. F# holds the states, the limits and the gates. A run is always in exactly one state, and the compiler warns me when I forget to handle one of them. For the part that decides whether something is published, I want that warning.</p>
+
+<h2>Why two model vendors</h2>
+<p>Gemini writes the code and Claude reviews it, so the reviewer does not judge its own work. That may lower the chance that both miss the same mistake. I have not measured by how much. This is why the review comes after the fixed checks and cannot replace a failed one.</p>
+
+<h2>What happens while I sleep</h2>
+<ul>
+  <li>Every release waits for a day. I can stop it, and I do not have to do anything if I agree.</li>
+  <li>One small change a week. If something breaks, there is one place to look.</li>
+  <li>Each run has a limit on time, tries and cost, and one switch stops the factory.</li>
+  <li>The builder cannot edit the tests that judge it, the benchmark or the release files.</li>
+  <li>The first weeks end in a candidate that is not published. I compare it with what I would have done.</li>
+</ul>
+
+<h2>What this does not solve</h2>
+<ul>
+  <li>A test shows that a change does what the test asks. It does not show that the change was worth making.</li>
+  <li>The benchmark uses known test agents. A scanner can get better on those and no better anywhere else.</li>
+  <li>A bad idea from a web page can still pass every step if it looks like a good small change.</li>
+  <li>Two models can miss the same mistake.</li>
+</ul>
+
+<h2>What I will write down</h2>
+<p>How many runs end without a release and why, how often the review sends a change back, what a run costs, and every release that I had to take back. I will publish those numbers when there are some, the bad ones included.</p>
+
+<div class="note"><p><strong>Status.</strong> This is a design in build, not a result. Parts of it will change when the first runs show me what I got wrong.</p></div>
+
+<hr>
+<p>The same shape should fit other work that comes back every week and has a clear test for a good result: rule sets, dependency updates, documents that have to follow a product. If you are thinking about something like this for your own company, I am happy to talk it through: <a href="mailto:contact@sixi.ai">contact@sixi.ai</a>.</p>
+</article>
+</main>
+<footer class="site">© 2026 Radek Brus · <a href="/">More</a></footer>
+</body>
+</html>
