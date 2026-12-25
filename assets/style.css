@@ -1,4 +1,6 @@
-:root {
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
   --bg: #faf9f5; --fg: #111827; --muted: #4b5563; --line: #dcd8cc;
   --link: #006a72; --accent: #006a72; --copper: #b93d0b; --code-bg: #f1efe8; --quote: #f2f0e8;
   --surface: #ffffff;
@@ -8,8 +10,12 @@
   --shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 10px 24px -16px rgb(15 23 42 / 0.2);
   --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
 }
+:root:not([data-theme]) {
+  color-scheme: light dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #0b1018; --fg: #e6edf3; --muted: #9ca3af; --line: #232c3a;
     --link: #5eead4; --accent: #5eead4; --copper: #ff9d66; --code-bg: #131b26; --quote: #111827;
     --surface: #111827;
@@ -18,6 +24,16 @@
     --brand-line: linear-gradient(90deg, #2dd4bf 0%, #2dd4bf 55%, #ff7a2f 100%);
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 24px -14px rgb(0 0 0 / 0.6);
   }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1018; --fg: #e6edf3; --muted: #9ca3af; --line: #232c3a;
+  --link: #5eead4; --accent: #5eead4; --copper: #ff9d66; --code-bg: #131b26; --quote: #111827;
+  --surface: #111827;
+  --flame: #ff7a2f; --flame-hover: #ff9152; --flame-edge: #ff9d66; --on-flame: #111827;
+  --wash-warm: rgb(255 122 47 / 0.12); --wash-cool: rgb(45 212 191 / 0.1);
+  --brand-line: linear-gradient(90deg, #2dd4bf 0%, #2dd4bf 55%, #ff7a2f 100%);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 24px -14px rgb(0 0 0 / 0.6);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -42,6 +58,18 @@ header.site nav a:hover { color: var(--link); }
 /* The one action that gets in touch is the flame button; the text on it is always ink. */
 header.site nav a[href^="mailto:"] { padding: 3px 11px; border: 1px solid var(--flame-edge); border-radius: 7px; background: var(--flame); color: var(--on-flame); font-weight: 600; }
 header.site nav a[href^="mailto:"]:hover { background: var(--flame-hover); color: var(--on-flame); }
+.theme-picker { display: inline-flex; align-items: center; }
+.theme-select {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--fg);
+  font: 500 13.5px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+.theme-select:hover { border-color: var(--accent); }
+.theme-select:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 3px; }
 a { color: var(--link); text-underline-offset: 2px; }
 h1 { font-size: 36px; font-weight: 800; line-height: 1.14; margin: 36px 0 14px; letter-spacing: -0.028em; text-wrap: balance; }
