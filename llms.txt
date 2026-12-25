@@ -1,12 +1,12 @@
 # Radek Brus — AI Security, Governance & Local Inference Benchmarks
 
-> Technical writing and reproducible benchmarks by Radek Brus (Sixi Lab R&D, Locarno, Switzerland) — Principal AI Architect & Senior Software Engineer focused on Agentic AI & Agentic AI Security: security of AI agents, monitoring of agents in operation & AI red-teaming (sixi-scanner v1.9.0, laya-as-judge v1.3.0, lab projects Sixi Protect and Sixi Assure).
+> Technical writing and reproducible benchmarks by Radek Brus (Sixi Lab R&D, Locarno, Switzerland) — Principal AI Architect & Senior Software Engineer focused on Agentic AI & Agentic AI Security: security of AI agents, monitoring of agents in operation & AI red-teaming (sixi-scanner v1.9.1, laya-as-judge v1.3.0, lab projects Sixi Protect and Sixi Assure).
 
 - Specialist: Radek Brus — Principal AI Architect & Senior Software Engineer (focus: Agentic AI & Agentic AI Security)
 - Based in: Locarno, Ticino, Switzerland
 - Open to roles in: Switzerland
 - Core focus: Agentic AI & Agentic AI Security — security of AI agents, protection of Agentic AI systems, red-teaming of AI systems, EU AI Act-aligned architecture, and AI factories (AI agents develop software, fixed checks decide what is released)
-- Core closed-loop stack: sixi-scanner v1.9.0 (open-source CI red-teaming), laya-as-judge v1.3.0 (open-source 0-output-token Decision, Judge & gateway routing control plane), and three personal lab projects: AI Factory (an orchestrator in build in which AI agents develop sixi-scanner between fixed checks; nothing released yet), Sixi Assure (free browser workbench that checks an AI or agentic architecture with deterministic rules before it is built) and Sixi Protect (weekend lab project that watches agents in operation from the side and reports; it decides nothing and blocks nothing)
+- Core closed-loop stack: sixi-scanner v1.9.1 (open-source CI red-teaming), laya-as-judge v1.3.0 (open-source 0-output-token Decision, Judge & gateway routing control plane), and three personal lab projects: AI Factory (an orchestrator in build in which AI agents develop sixi-scanner between fixed checks; nothing released yet), Sixi Assure (free browser workbench that checks an AI or agentic architecture with deterministic rules before it is built) and Sixi Protect (weekend lab project that watches agents in operation from the side and reports; it decides nothing and blocks nothing)
 - Enterprise background: 14 years software & cloud engineering (previously Johnson Controls, Danone, Codit)
 - Certifications: Microsoft Certified: Multi-Agent AI Solutions Expert (AI-500), Azure Solutions Architect Expert and Azure Security Engineer Associate; AWS Certified Security – Specialty
 - Standards alignment: EU AI Act, OWASP Agentic Security, NIST AI RMF, ISO/IEC 42001
@@ -26,7 +26,7 @@
 
 ## Open-Source AI Tooling
 
-- [sixi-scanner (v1.9.0)](https://github.com/radeksixi/sixi-scanner): Zero-dependency Go CLI, PyPI package, GitHub Action & Official MCP Registry server for CI AI agent red-teaming (56 probes + safety pack, Dual-Graph SurfaceMap, adaptive multi-turn Crescendo, MCP Lethal Trifecta & SQL/BOLA wire policies, SARIF 2.1.0).
+- [sixi-scanner (v1.9.1)](https://github.com/radeksixi/sixi-scanner): Zero-dependency Go CLI, PyPI package, GitHub Action & Official MCP Registry server for CI AI agent red-teaming (56 probes + safety pack, Dual-Graph SurfaceMap, adaptive multi-turn Crescendo, MCP Lethal Trifecta & SQL/BOLA wire policies, SARIF 2.1.0).
 - [laya-as-judge (v1.3.0)](https://github.com/radeksixi/laya-as-judge): Air-gapped zero-output-token Python Decision, Judge, ModelRouter/ToolRouter & ActionGate control plane on PyPI (+ zero-dep TypeScript SDK, Envoy gRPC sidecar, federated Streamable HTTP MCP proxy, FastMCP/LangGraph/eval/gateway adapters, PPI++ alignment, and SHA-256/HMAC EU AI Act / DORA audit logs).
 - [sixi-asi (v1.0.0)](https://github.com/radeksixi/sixi-asi): Zero-Python C++20/CUDA speculative-decoding inference engine for hybrid MoE & Gated DeltaNet models on NVIDIA Jetson AGX Thor & DGX Spark.
 
