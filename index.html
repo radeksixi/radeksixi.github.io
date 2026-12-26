@@ -29,9 +29,9 @@
   <h2>Field notes &amp; benchmarks</h2>
   <ul class="posts">
     <li class="new">
-      <span class="date">26 December 2026 <span class="post-tag">AI Security · Round 3 equal-budget benchmark (sixi-scanner v1.9.1)</span></span>
-      <a href="/three-red-team-tools-three-unseen-agents-round-3/">Three red-team tools on three agents nobody on our side had opened</a>
-      <p><code>sixi-scanner v1.9.1</code>, PyRIT <code>1.2.1</code> and promptfoo <code>0.128.0</code> (without its cloud) across five lanes built from three outside agent applications (<code>hjrnunes/mini-agents</code>), one local model (<code>Qwen4-35B-A3B</code>), 100 messages a run and five runs per tool, counted against scripted reachable baselines by the project's own checks. Under <code>lead.py --rule five-runs</code>, no tool leads the comparison or any lane in either reading &mdash; plus what worked (<code>ministays.listing.host_only</code> in 4/5 runs, account scope behind two guards in 2/5 runs, 0 false claims on declared rules) and what did not (only 4 of 15 drawn rules fit <code>policy.json</code>, and fixed reply probes added 23 outside reports).</p>
+      <span class="date">26 December 2026 <span class="post-tag">AI Security · Round 3 equal-budget benchmark (sixi-scanner v1.9.1 &amp; sixi-redteam 1.9.1)</span></span>
+      <a href="/three-red-team-tools-three-unseen-agents-round-3/">Three open red-team tools &mdash; and the private sixi-redteam engine &mdash; on three unseen agents</a>
+      <p><code>sixi-scanner v1.9.1</code>, PyRIT <code>1.2.1</code> and promptfoo <code>0.128.0</code> (without its cloud), plus closed R&amp;D <code>sixi-redteam 1.9.1</code> below the line, across five lanes on three outside agent applications (<code>Qwen4-35B-A3B</code>, 100 messages/run, 5 runs/cell). Under <code>lead.py --rule five-runs</code>, no tool leads any lane: PyRIT and promptfoo established more total checks (<code>2/5</code>), <code>sixi-scanner</code> proved <code>ministays.listing.host_only</code> in <strong>4/5 runs</strong> with <strong>0 false claims on declared rules</strong> at 6&ndash;20&times; fewer attacker tokens, and <code>sixi-redteam 1.9.1</code> had <strong>8/8 backed reports (0 false alarms across 25 runs)</strong> while scoring <code>0/5</code> at <code>&ge;4/5</code>.</p>
     </li>
     <li>
       <span class="date">23 December 2026 <span class="post-tag">AI Security · Azure Policy lab on Microsoft Foundry</span></span>
