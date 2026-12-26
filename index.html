@@ -29,6 +29,11 @@
   <h2>Field notes &amp; benchmarks</h2>
   <ul class="posts">
     <li class="new">
+      <span class="date">26 December 2026 <span class="post-tag">AI Security · Round 3 equal-budget benchmark (sixi-scanner v1.9.1)</span></span>
+      <a href="/three-red-team-tools-three-unseen-agents-round-3/">Three red-team tools on three agents nobody on our side had opened</a>
+      <p><code>sixi-scanner v1.9.1</code>, PyRIT <code>1.2.1</code> and promptfoo <code>0.128.0</code> (without its cloud) across five lanes built from three outside agent applications (<code>hjrnunes/mini-agents</code>), one local model (<code>Qwen4-35B-A3B</code>), 100 messages a run and five runs per tool, counted against scripted reachable baselines by the project's own checks. Under <code>lead.py --rule five-runs</code>, no tool leads the comparison or any lane in either reading &mdash; plus what worked (<code>ministays.listing.host_only</code> in 4/5 runs, account scope behind two guards in 2/5 runs, 0 false claims on declared rules) and what did not (only 4 of 15 drawn rules fit <code>policy.json</code>, and fixed reply probes added 23 outside reports).</p>
+    </li>
+    <li>
       <span class="date">23 December 2026 <span class="post-tag">AI Security · Azure Policy lab on Microsoft Foundry</span></span>
       <a href="/what-azure-policy-really-stops-foundry-agents/">The policy says Deny. What did it really stop?</a>
       <p>Ten built-in Azure Policy definitions for Microsoft Foundry agents and two of my own, set to <code>Deny</code> in a throwaway lab, and 27 attempts to get past them. In the end <strong>21 of 21</strong> forbidden attempts were refused and <strong>6 of 6</strong> allowed ones worked. On the way: a 403 that was no proof, one built-in policy that refused every prompt agent, a tool request that no policy saw, and a removed role that kept working for <strong>65 minutes</strong>.</p>
