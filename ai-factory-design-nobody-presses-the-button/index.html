@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nobody presses the button: the design of my AI factory</title>
-<meta name="description" content="An AI factory that should research, build, test, review and release one small improvement to sixi-scanner every week, without input from me. The architecture on Microsoft Agent Framework and .NET 11, who may do what in each step, and what the design does not solve. In build since December 2026.">
+<title>Human taste, autonomous execution: the security and observability design of my AI factory</title>
+<meta name="description" content="A governed AI factory and Mission Control cockpit where autonomous AI agents discover, build, test and adversarially review improvements to sixi-scanner while deterministic gates, Agent Observability and a Human-in-the-Loop release gate keep a person accountable. Built across Microsoft Foundry, C#, Microsoft Agent Framework (MAF), Google Cloud (Gemini Enterprise), Anthropic Claude (incl. Mythos) and Google Gemini (Carbon &amp; Neon).">
 <meta name="author" content="Radek Brus">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://radeksixi.github.io/ai-factory-design-nobody-presses-the-button/">
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/theme.js"></script>
 <meta property="og:type" content="article">
-<meta property="og:title" content="Nobody presses the button: the design of my AI factory">
-<meta property="og:description" content="Seven steps, three of them with an AI model. No AI step has all three: content from outside, the right to change code, and the keys to publish.">
+<meta property="og:title" content="Human taste, autonomous execution: the security and observability design of my AI factory">
+<meta property="og:description" content="Seven governed stages, multi-vendor frontier models, full Agent Observability in Mission Control, and one AI Security invariant: no AI stage combines outside untrusted content, code write access, and publishing keys.">
 <meta property="og:image" content="https://radeksixi.github.io/assets/ai-factory-card.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1254">
 <meta property="og:url" content="https://radeksixi.github.io/ai-factory-design-nobody-presses-the-button/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="article:published_time" content="2026-12-23">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Nobody presses the button: the design of my AI factory","description":"The architecture of an AI factory on Microsoft Agent Framework and .NET 11, who may do what in each step, and what the design does not solve.","datePublished":"2026-12-23","author":{"@type":"Person","name":"Radek Brus","url":"https://sixi.ai/en/radek/"},"image":"https://radeksixi.github.io/assets/ai-factory-card.png","url":"https://radeksixi.github.io/ai-factory-design-nobody-presses-the-button/"}</script>
+<meta property="article:modified_time" content="2026-12-27">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Human taste, autonomous execution: the security and observability design of my AI factory","description":"Security, privilege separation, Agent Observability and Human-in-the-Loop governance of an autonomous AI factory and Mission Control cockpit built across Microsoft Foundry, C#, Microsoft Agent Framework (MAF), Google Cloud (Gemini Enterprise), Anthropic Claude (incl. Mythos) and Google Gemini (Carbon and Neon).","datePublished":"2026-12-23","dateModified":"2026-12-27","author":{"@type":"Person","name":"Radek Brus","url":"https://sixi.ai/en/radek/"},"image":"https://radeksixi.github.io/assets/ai-factory-card.png","url":"https://radeksixi.github.io/ai-factory-design-nobody-presses-the-button/"}</script>
 </head>
 <body>
 <header class="site">
@@ -28,82 +29,72 @@
 </header>
 <main>
 <article>
-<h1>Nobody presses the button: the design of my AI factory</h1>
-<p class="meta">Radek Brus · 23 December 2026 · lab project in build</p>
+<h1>Human taste, autonomous execution: the security and observability design of my AI factory</h1>
+<p class="meta">Radek Brus · 23 December 2026 (updated 27 December 2026) · private lab project in build</p>
 
-<p class="lede">I am building an AI factory. Once a week it should look for what is new in attacks on AI agents, build one small improvement into <a href="https://github.com/radeksixi/sixi-scanner"><code>sixi-scanner</code></a>, my open-source red-team scanner, then test it, review it and release it, without input from me. It has been in build since December 2026 and has not released anything yet. This post is the design, and what I know it does not solve.</p>
+<p class="lede">I am building a governed AI factory and its live <strong>Mission Control</strong> cockpit. Its job is to run an autonomous agentic AI loop — discovering high-value improvements, writing code in an isolated sandbox, passing deterministic test and zero-regression benchmark gates, and critiquing its own diff through an independent adversarial AI review with automatic self-healing rework — before pausing at a <strong>Human-in-the-Loop (HITL)</strong> release gate where I hold product taste and final accountability. Today it evolves <a href="https://github.com/radeksixi/sixi-scanner"><code>sixi-scanner</code></a>, my open-source red-team scanner; by design, the same loop and cockpit adapt to any software or AI product with clear acceptance criteria. This note shares the high-level <strong>AI Security</strong> and <strong>Agent Observability</strong> architecture — and what it deliberately does not assume.</p>
 
 <ul>
-  <li>Seven steps. Three of them use an AI model: research, build and review.</li>
-  <li>No AI step has all three: content from outside, the right to change code, and the keys to publish.</li>
-  <li>A model can stop a release. No model can force one.</li>
-  <li>A week without a release is a normal result.</li>
+  <li><strong>Human taste, autonomous AI loop:</strong> AI executes discovery, implementation, verification and adversarial review; a person sets architectural direction and approves or refuses the release candidate.</li>
+  <li><strong>Privilege separation (AI Security):</strong> no AI stage ever combines all three of untrusted outside content, write access to code, and publishing keys.</li>
+  <li><strong>Fail-closed gates:</strong> a model can stop a release or trigger rework. No model can force a release past a deterministic check or the Human-in-the-Loop gate.</li>
+  <li><strong>End-to-end Agent Observability:</strong> every run is tracked under one unified run ID with OpenTelemetry traces, multi-dimensional trajectory evaluations, reasoning summaries, diffs and zero-idle-compute checkpointing in Mission Control.</li>
 </ul>
 
 <figure>
 <picture>
   <source media="(max-width: 640px)" srcset="/assets/ai-factory-steps-narrow.svg" width="360" height="640">
-  <img src="/assets/ai-factory-steps.svg" width="1000" height="232" alt="Seven steps under one orchestrator: 1 research by Claude, 2 choice by a rule in F#, 3 build by Gemini, 4 test without AI, 5 benchmark without AI, 6 review by Claude, 7 release without AI. Work that is not good enough goes back to Build, or there is no release this week.">
+  <img src="/assets/ai-factory-steps.svg" width="1000" height="232" alt="Seven stages under Mission Control with AI Security and Agent Observability: 1 Discover (Autonomous AI), 2 Scope (Frozen criteria), 3 Build (Isolated AI), 4 Verify (Deterministic), 5 Benchmark (Zero regression), 6 Review (Adversarial AI), 7 HITL Ship (Human sign-off), with a self-healing rework loop back to Build.">
 </picture>
-<figcaption>The seven steps. <a href="/assets/ai-factory-architecture.png">The full architecture</a> opens as a large picture.</figcaption>
+<figcaption>The governed seven-stage loop. <a href="/assets/ai-factory-architecture.png">The high-level security &amp; observability map</a> opens as a large figure.</figcaption>
 </figure>
 
-<h2>Who may do what</h2>
-<p>The orchestrator is mine, written on Microsoft Agent Framework and .NET 11. It starts every step as a separate process, passes files between them and saves each result, so that a run can continue after a failure. The rights differ in each step:</p>
+<h2>Privilege separation across stages</h2>
+<p>Most coding-agent demos give one generalist agent open web access, repository write access, test files and deployment credentials at the same time. In an enterprise environment, that violates basic separation of duties. Here the orchestration splits permissions across seven bounded stages so each stage holds only the minimum capability it needs:</p>
 
 <div style="overflow-x:auto">
 <table>
   <thead>
-    <tr><th>Step</th><th>Runs on</th><th>May write</th><th>Can reach</th></tr>
+    <tr><th>Stage</th><th>Execution mode</th><th>May produce</th><th>Security boundary</th></tr>
   </thead>
   <tbody>
-    <tr><td>1 Research</td><td>Claude</td><td>A list of ideas, in a fixed shape</td><td>The web, reading only</td></tr>
-    <tr><td>2 Choose</td><td>A rule in F#</td><td>One task and its frozen test</td><td>Nothing outside</td></tr>
-    <tr><td>3 Build</td><td>Gemini, in a container</td><td>Code, in its own copy of the repository</td><td>Its model service only</td></tr>
-    <tr><td>4 Test</td><td>The Go toolchain</td><td>A test report</td><td>Nothing outside</td></tr>
-    <tr><td>5 Benchmark</td><td>Known test agents on my hardware</td><td>A comparison with the last version</td><td>Nothing outside</td></tr>
-    <tr><td>6 Review</td><td>Claude</td><td>A verdict with reasons</td><td>Its model service only</td></tr>
-    <tr><td>7 Release</td><td>A signing step, no AI</td><td>The release</td><td>The publishing services, with the keys</td></tr>
+    <tr><td>1 Discover</td><td>Autonomous AI</td><td>Structured improvement candidates</td><td>Read-only context &amp; external research; cannot modify production code</td></tr>
+    <tr><td>2 Scope</td><td>Deterministic policy</td><td>Selected scope &amp; frozen acceptance criteria</td><td>Locks test and invariant targets before any builder runs</td></tr>
+    <tr><td>3 Build</td><td>Isolated AI</td><td>Candidate code &amp; tests in an isolated sandbox</td><td>No open web browsing, no access to immutable gates, no release keys</td></tr>
+    <tr><td>4 Verify</td><td>Deterministic toolchain (no AI)</td><td>Build, test &amp; anti-reward-hacking report</td><td>Immutable checks that the builder cannot weaken or bypass</td></tr>
+    <tr><td>5 Benchmark</td><td>Zero-regression harness (no AI)</td><td>Numerical comparison against prior release</td><td>Must not lose recall or introduce false alarms</td></tr>
+    <tr><td>6 Review</td><td>Independent adversarial AI</td><td>Structured verdict &amp; rework instructions</td><td>Different model family from Build; read-only, triggers self-healing rework on flaws</td></tr>
+    <tr><td>7 HITL Ship</td><td>Human sign-off + deterministic release</td><td>Approved pull request &amp; signed release</td><td>Pauses at zero idle compute until a person approves or denies</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Why the rights are split like this</h2>
-<p>The research step reads the open web. Anyone can put a sentence there that is meant for an AI agent. I know how that goes: in <a href="/one-poisoned-document-31-conversations-foundry-agent/">my own field test</a> a shield set to block let a poisoned document through 16 times out of 16.</p>
-<p>So the design assumes that the research step can be talked into something. It returns ideas in a fixed shape, and a rule in F# picks one small change and freezes the test for it before any code exists. The step that writes code cannot browse and holds no publishing key. The step that holds the keys contains no model at all.</p>
+<h2>Why AI Security starts with blast-radius isolation</h2>
+<p>Any stage that reads untrusted outside material — advisories, issue trackers, documentation or web pages — is exposed to indirect prompt injection. I treat prompt injection as an architectural certainty rather than an edge case: in <a href="/one-poisoned-document-31-conversations-foundry-agent/">my own field test on a live enterprise agent</a>, a platform indirect-attack shield in blocking mode let a poisoned document reach the model 16 times out of 16.</p>
+<p>Because the design assumes an upstream agent can be talked into a bad idea, scope selection freezes acceptance criteria before code is written, the isolated builder cannot edit the verification gates that judge it, an independent model family audits the resulting diff adversarially, and publishing authority stays behind deterministic checks and an accountable human decision.</p>
 
-<p class="takeaway">Takeaway: do not ask whether an agent can be fooled. Ask what it can reach when it is.</p>
+<p class="takeaway">Takeaway: do not ask whether an agent can be fooled. Ask what it can reach — and what can never ship without deterministic proof — when it is.</p>
 
-<h2>Why two languages</h2>
-<p>C# starts the agents and talks to the framework. F# holds the states, the limits and the gates. A run is always in exactly one state, and the compiler warns me when I forget to handle one of them. For the part that decides whether something is published, I want that warning.</p>
-
-<h2>Why two model vendors</h2>
-<p>Gemini writes the code and Claude reviews it, so the reviewer does not judge its own work. That may lower the chance that both miss the same mistake. I have not measured by how much. This is why the review comes after the fixed checks and cannot replace a failed one.</p>
-
-<h2>What happens while I sleep</h2>
+<h2>Enterprise stack, multi-vendor models &amp; Agent Observability</h2>
+<p>To build and govern an autonomous engineering loop at production grade — rather than gluing fragile shell scripts together — the system combines enterprise agent infrastructure, cross-vendor frontier models and deep observability:</p>
 <ul>
-  <li>Every release waits for a day. I can stop it, and I do not have to do anything if I agree.</li>
-  <li>One small change a week. If something breaks, there is one place to look.</li>
-  <li>Each run has a limit on time, tries and cost, and one switch stops the factory.</li>
-  <li>The builder cannot edit the tests that judge it, the benchmark or the release files.</li>
-  <li>The first weeks end in a candidate that is not published. I compare it with what I would have done.</li>
+  <li><strong>Orchestration &amp; agent platforms:</strong> built in <strong>C#</strong> on <strong>Microsoft Agent Framework (MAF)</strong> and integrated with <strong>Microsoft Foundry</strong>, <strong>Google Cloud (Gemini Enterprise)</strong>, and interoperable multi-agent patterns across <strong>LangGraph / LangChain</strong>, MCP and A2A.</li>
+  <li><strong>Cross-vendor frontier reasoning:</strong> pairs <strong>Anthropic Claude (incl. Claude Mythos)</strong> and <strong>Google Gemini (Gemini Carbon &amp; Gemini Neon)</strong> across distinct roles so no model family ever reviews its own generated code.</li>
+  <li><strong>Agent Observability &amp; Trajectory Evaluations:</strong> every run streams structured telemetry and OpenTelemetry GenAI traces (compatible with <strong>Microsoft Foundry</strong> observability and enterprise trace backends) into <strong>Mission Control</strong> — linking unified run IDs, live task progress, concise reasoning on demand, problem-to-solution diffs, calibrated anti-reward-hacking trajectory scorecards and one-click Human-in-the-Loop sign-off.</li>
+  <li><strong>Design-time &amp; runtime assurance ecosystem:</strong> complements <a href="https://sixi-assure-1.web.app/"><strong>Sixi Assure</strong></a> (built on <strong>Google Cloud — Firebase &amp; Gemini Enterprise</strong> to check <strong>Microsoft Foundry</strong>, <strong>MAF</strong> and <strong>LangGraph / LangChain</strong> architectures for AI Security and observability gaps before build), <a href="https://github.com/radeksixi/sixi-scanner"><code>sixi-scanner</code></a> (wire-level CI red-teaming) and <a href="https://sixi.ai/en/protect/"><strong>Sixi Protect</strong></a> (passive sidecar trace reporting).</li>
 </ul>
 
 <h2>What this does not solve</h2>
 <ul>
-  <li>A test shows that a change does what the test asks. It does not show that the change was worth making.</li>
-  <li>The benchmark uses known test agents. A scanner can get better on those and no better anywhere else.</li>
-  <li>A bad idea from a web page can still pass every step if it looks like a good small change.</li>
-  <li>Two models can miss the same mistake.</li>
+  <li>Passing every deterministic test and benchmark proves a change meets its specification — human product taste still decides what is worth shipping.</li>
+  <li>Two independent frontier models can still share a blind spot on novel edge cases, which is why zero-AI verification gates and human sign-off stay mandatory.</li>
+  <li>Benchmarks prevent regressions on known scenarios; new real-world failures must continuously feed future test suites.</li>
 </ul>
 
-<h2>What I will write down</h2>
-<p>How many runs end without a release and why, how often the review sends a change back, what a run costs, and every release that I had to take back. I will publish those numbers when there are some, the bad ones included.</p>
-
-<div class="note"><p><strong>Status.</strong> This is a design in build, not a result. Parts of it will change when the first runs show me what I got wrong.</p></div>
+<div class="note"><p><strong>Status &amp; IP note.</strong> AI Factory and its Mission Control dashboard are developed in a private repository (in active build since December 2026, evolving <code>sixi-scanner</code> first). Internal orchestration graphs, prompt contracts and evaluation graders stay private; shipped open-source outputs are verifiable in public, and I walk through the live Mission Control cockpit during technical architecture conversations.</p></div>
 
 <hr>
-<p>The same shape should fit other work that comes back every week and has a clear test for a good result: rule sets, dependency updates, documents that have to follow a product. If you are thinking about something like this for your own company, I am happy to talk it through: <a href="mailto:contact@sixi.ai">contact@sixi.ai</a>.</p>
+<p>The same governed agentic loop and Mission Control pattern applies to any software or AI product where quality can be verified through deterministic checks and accountable human release gates. Open to Principal &amp; Senior architecture conversations across Switzerland, the EU, the UK, the US and Canada: <a href="mailto:contact@sixi.ai">contact@sixi.ai</a>.</p>
 </article>
 </main>
 <footer class="site">© 2026 Radek Brus · <a href="/">More</a></footer>

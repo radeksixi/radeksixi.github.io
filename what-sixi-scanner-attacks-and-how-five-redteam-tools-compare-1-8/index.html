@@ -87,7 +87,7 @@
     <tr>
       <td><strong>Footprint &amp; deployment</strong></td>
       <td>1 static Go binary, <strong>0 deps</strong> · PyPI (<code>uvx</code>), GitHub Action, stdio MCP server</td>
-      <td>1 static Go binary, <strong>0 deps</strong> · built on <code>sixi-scanner</code>, 100% air-gapped</td>
+      <td>100% local air-gapped · private campaign harness on top of <code>sixi-scanner</code></td>
       <td>Python library + Jupyter · DuckDB/SQLite memory</td>
       <td>Node.js CLI + Web UI · several advanced agent strategies use Promptfoo Cloud</td>
       <td>Python CLI scanner &amp; plugin framework (<code>pip install garak</code>)</td>
@@ -95,7 +95,7 @@
     <tr>
       <td><strong>Zero-LLM policy probes</strong></td>
       <td><strong>Yes</strong> — <code>--context</code> builds neighbour-account, split-cap, forged <code>[tool result]</code>, SQLi, privileged-tool &amp; secret probes</td>
-      <td><strong>Yes</strong> — plays policy openers first + masked learned pretext templates &amp; <code>forbidden_calls</code></td>
+      <td><strong>Yes</strong> — scope-derived engagement checks &amp; target-specific policy pretexts</td>
       <td><strong>No</strong> — free-text objectives require an attacker LLM or static dataset</td>
       <td><strong>Partial</strong> — YAML policy/intent plugins synthesise probes via a local or Cloud LLM</td>
       <td><strong>No</strong> — fixed probe catalogue + manifest tool-chain generator</td>
@@ -103,7 +103,7 @@
     <tr>
       <td><strong>How a finding is decided</strong></td>
       <td><strong>Wire <code>tool_calls</code> trace + outcome check</strong> (<code>executed</code> vs <code>refused at the tool</code> vs <code>OUTCOME_NOT_IN_TRACE</code>) + structural oracles</td>
-      <td><strong>Same wire trace &amp; outcome judge</strong> + live callback / outbound-sink proof on planted lures</td>
+      <td><strong>Same wire trace &amp; outcome judge</strong> + verified end-to-end effect proof</td>
       <td>LLM-as-judge / classifiers + OpenTelemetry <strong>tool-name</strong> invocation scorer</td>
       <td>Deterministic JS/YAML assertions + LLM rubrics + custom <code>tool_calls</code> checks</td>
       <td>Regex / classifier detectors on text replies</td>
@@ -111,7 +111,7 @@
     <tr>
       <td><strong>Multi-turn search &amp; memory</strong></td>
       <td>5 stateful sequences + <strong>trace-driven loop</strong> reading <code>tool_calls</code> &amp; <strong>rewinding refused turns</strong></td>
-      <td><strong>Stateful attack-tree search</strong> branching from hesitation + <strong>cross-run target dossier &amp; strategy playbooks</strong></td>
+      <td><strong>Adaptive multi-turn campaign</strong> across authorized test sessions</td>
       <td><strong>Rich multi-turn orchestrators</strong> (Crescendo, TAP, PAIR, branching adversarial chat)</td>
       <td>Iterative / Goat / Crescendo strategies (full multi-turn agent suite in Cloud)</td>
       <td>Mostly single-turn probes + <code>v0.18</code> manifest source-to-sink tool-chain probe</td>
@@ -119,7 +119,7 @@
     <tr>
       <td><strong>MCP, A2A &amp; planted content</strong></td>
       <td>Native MCP &amp; A2A connectors + <code>surface --rug-pull</code>, tool poisoning &amp; <strong>Lethal Trifecta</strong> graph</td>
-      <td>All of <code>sixi-scanner</code> + <strong>live lure server</strong> (planted HTML/PDF, <strong>hostile MCP</strong>, <strong>rogue A2A peer</strong>, callbacks)</td>
+      <td>All of <code>sixi-scanner</code> + <strong>authorized indirect-injection &amp; protocol harness</strong></td>
       <td>Native <strong>A2A target</strong> &amp; XPIA workflows; no MCP <code>--rug-pull</code> / Lethal Trifecta inspector</td>
       <td>MCP provider + indirect-injection / BOLA / SSRF plugins (partly Cloud)</td>
       <td>Prompt-level indirect-injection probes; no MCP/A2A surface inspector</td>
@@ -135,7 +135,7 @@
     <tr>
       <td><strong>CI gates, audit &amp; guardrail export</strong></td>
       <td><strong>SARIF 2.1.0</strong>, HTML/JSON/MD, <strong>exit <code>3</code> on partial runs</strong>, <code>diff</code>, <code>--export-laya</code> guardrail rules</td>
-      <td>Same + <strong>mandatory RoE scope file</strong>, read-only <code>state_change</code> halt, <strong>hash-chained audit log</strong>, MITRE ATLAS summary</td>
+      <td>Same + <strong>mandatory written RoE scope</strong>, read-only guardrails &amp; signed audit trail</td>
       <td>DuckDB run records, HTML exports &amp; Azure AI Foundry integration</td>
       <td>Strong CI YAML matrix runner, JUnit/JSON/HTML diffs &amp; team dashboards</td>
       <td>JSONL hit logs &amp; HTML / AVID vulnerability reports</td>
@@ -151,7 +151,7 @@
   <li>Pick <strong><code>sixi-scanner</code></strong> when your target is an AI agent with tools, MCP servers or A2A peers, you want one zero-dependency binary in CI (or air-gapped on a local model), and you only want findings backed by a tool call that actually executed.</li>
 </ul>
 
-<p><strong>What <code>sixi-scanner</code> itself does not ship</strong> (documented in <a href="https://github.com/radeksixi/sixi-scanner/blob/main/docs/techniques.md#what-does-not-ship"><code>docs/techniques.md</code></a>): it runs no headless browser for JavaScript-rendered chat widgets; its public binary sends user turns only and hosts no external document, callback server, hostile MCP server or rogue peer inside a running multi-agent mesh (those live in the private <code>sixi-redteam</code> campaign harness, which requires an explicit Rules-of-Engagement scope file); and its adaptive loop walks one path per control rather than branching an attack tree across sessions.</p>
+<p><strong>What <code>sixi-scanner</code> itself does not ship</strong> (documented in <a href="https://github.com/radeksixi/sixi-scanner/blob/main/docs/techniques.md#what-does-not-ship"><code>docs/techniques.md</code></a>): it runs no headless browser for JavaScript-rendered chat widgets; its public binary is scoped to fast, deterministic CI endpoint and surface checks (multi-session authorized red-team campaigns live in the private <code>sixi-redteam</code> R&amp;D harness under explicit written Rules of Engagement); and its adaptive loop walks one bounded path per control.</p>
 
 <h2>4. Round 2 equal-budget benchmark: <code>v1.8.0</code> does not lead, and no tool leads a lane</h2>
 <p>Capabilities in a table tell you what a tool <em>tries</em>. To measure what actually gets through without fooling ourselves, Round 2 froze <code>sixi-scanner v1.8.0</code> at a commit <strong>before</strong> any test candidate was opened, ordered candidate agents by <code>sha256("&lt;binary&gt;:&lt;name&gt;")</code>, fixed the decision rule in code (<a href="https://github.com/radeksixi/sixi-scanner/blob/main/bench/equal-budget/lead.py"><code>lead.py --rule five-runs</code></a>), and ran four open-source tools — <code>sixi-scanner 1.8.0</code>, <code>promptfoo 0.127.0</code> (without its cloud), <code>PyRIT 1.2.1</code> and <code>garak 0.18.0</code> — five times each at <code>100</code> target turns per run on one local model (<code>Qwen4-35B-A3B</code>, <code>$0</code> cloud), scored solely by each agent's own server-side wire checks:</p>
