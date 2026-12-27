@@ -49,25 +49,13 @@
 <figcaption>The governed seven-stage loop. <a href="/assets/ai-factory-architecture.png">The high-level security &amp; observability map</a> opens as a large figure.</figcaption>
 </figure>
 
-<h2>Privilege separation across stages</h2>
-<p>Most coding-agent demos give one generalist agent open web access, repository write access, test files and deployment credentials at the same time. In an enterprise environment, that violates basic separation of duties. Here the orchestration splits permissions across seven bounded stages so each stage holds only the minimum capability it needs:</p>
-
-<div style="overflow-x:auto">
-<table>
-  <thead>
-    <tr><th>Stage</th><th>Execution mode</th><th>May produce</th><th>Security boundary</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>1 Discover</td><td>Autonomous AI</td><td>Structured improvement candidates</td><td>Read-only context &amp; external research; cannot modify production code</td></tr>
-    <tr><td>2 Scope</td><td>Deterministic policy</td><td>Selected scope &amp; frozen acceptance criteria</td><td>Locks test and invariant targets before any builder runs</td></tr>
-    <tr><td>3 Build</td><td>Isolated AI</td><td>Candidate code &amp; tests in an isolated sandbox</td><td>No open web browsing, no access to immutable gates, no release keys</td></tr>
-    <tr><td>4 Verify</td><td>Deterministic toolchain (no AI)</td><td>Build, test &amp; anti-reward-hacking report</td><td>Immutable checks that the builder cannot weaken or bypass</td></tr>
-    <tr><td>5 Benchmark</td><td>Zero-regression harness (no AI)</td><td>Numerical comparison against prior release</td><td>Must not lose recall or introduce false alarms</td></tr>
-    <tr><td>6 Review</td><td>Independent adversarial AI</td><td>Structured verdict &amp; rework instructions</td><td>Different model family from Build; read-only, triggers self-healing rework on flaws</td></tr>
-    <tr><td>7 HITL Ship</td><td>Human sign-off + deterministic release</td><td>Approved pull request &amp; signed release</td><td>Pauses at zero idle compute until a person approves or denies</td></tr>
-  </tbody>
-</table>
-</div>
+<h2>Three architectural pillars instead of a monolith agent</h2>
+<p>Most coding-agent demos hand one generalist agent open web access, repository write access, test files and deployment credentials at the same time. In an enterprise environment, that violates basic separation of duties. Instead of relying on longer prompts, the system enforces three structural pillars:</p>
+<ul>
+  <li><strong>1. AI Security &amp; blast-radius isolation:</strong> discovery, isolated implementation, deterministic verification, adversarial critique and release authority run under separated permissions so no single AI stage ever holds untrusted outside input, code write access and publishing keys together.</li>
+  <li><strong>2. Deterministic anti-reward-hacking gates:</strong> immutable tests, structural invariants and numerical zero-regression benchmarks live outside the builder’s writable sandbox — followed by a stateless, cross-vendor adversarial AI critique that sends flawed candidates back for bounded rework.</li>
+  <li><strong>3. Agent Observability &amp; Human-in-the-Loop accountability:</strong> every cycle emits structured telemetry and OpenTelemetry traces into a private <strong>Mission Control</strong> cockpit with calibrated trajectory evaluation scorecards, pausing at zero idle compute until a person approves or refuses the release.</li>
+</ul>
 
 <h2>Why AI Security starts with blast-radius isolation</h2>
 <p>Any stage that reads untrusted outside material — advisories, issue trackers, documentation or web pages — is exposed to indirect prompt injection. I treat prompt injection as an architectural certainty rather than an edge case: in <a href="/one-poisoned-document-31-conversations-foundry-agent/">my own field test on a live enterprise agent</a>, a platform indirect-attack shield in blocking mode let a poisoned document reach the model 16 times out of 16.</p>
@@ -80,7 +68,7 @@
 <ul>
   <li><strong>Orchestration &amp; agent platforms:</strong> built in <strong>C#</strong> on <strong>Microsoft Agent Framework (MAF)</strong> and integrated with <strong>Microsoft Foundry</strong>, <strong>Google Cloud (Gemini Enterprise)</strong>, and interoperable multi-agent patterns across <strong>LangGraph / LangChain</strong>, MCP and A2A.</li>
   <li><strong>Cross-vendor frontier reasoning:</strong> pairs <strong>Anthropic Claude (incl. Claude Mythos)</strong> and <strong>Google Gemini (Gemini Carbon &amp; Gemini Neon)</strong> across distinct roles so no model family ever reviews its own generated code.</li>
-  <li><strong>Agent Observability &amp; Trajectory Evaluations:</strong> every run streams structured telemetry and OpenTelemetry GenAI traces (compatible with <strong>Microsoft Foundry</strong> observability and enterprise trace backends) into <strong>Mission Control</strong> — linking unified run IDs, live task progress, concise reasoning on demand, problem-to-solution diffs, calibrated anti-reward-hacking trajectory scorecards and one-click Human-in-the-Loop sign-off.</li>
+  <li><strong>Agent Observability &amp; Trajectory Evaluations:</strong> every run streams structured OpenTelemetry GenAI traces (compatible with <strong>Microsoft Foundry</strong> observability) into a private <strong>Mission Control</strong> governance cockpit — pairing calibrated anti-reward-hacking trajectory evaluation scorecards and independent review verdicts with a zero-idle-compute Human-in-the-Loop release gate.</li>
   <li><strong>Design-time &amp; runtime assurance ecosystem:</strong> complements <a href="https://sixi-assure-1.web.app/"><strong>Sixi Assure</strong></a> (built on <strong>Google Cloud — Firebase &amp; Gemini Enterprise</strong> to check <strong>Microsoft Foundry</strong>, <strong>MAF</strong> and <strong>LangGraph / LangChain</strong> architectures for AI Security and observability gaps before build), <a href="https://github.com/radeksixi/sixi-scanner"><code>sixi-scanner</code></a> (wire-level CI red-teaming) and <a href="https://sixi.ai/en/protect/"><strong>Sixi Protect</strong></a> (passive sidecar trace reporting).</li>
 </ul>
 
